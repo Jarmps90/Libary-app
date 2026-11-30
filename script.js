@@ -105,8 +105,12 @@ function openDialog() {
 
 function bookSubmit(event) {
   event.preventDefault();
+  const validity = validationFunction(); 
+  if(validity === true) {
   addBookToLibrary();
-  //dialog.close();
+  } else {
+  dialog.close();
+  }
 }
 
 function closeDialog() {
@@ -157,7 +161,6 @@ function fieldCheck() {
       if(title.validity.valid) {
 	titleError.textContent = "";
 	titleError.className = "error"
-	console.log("Works create");
       } else {
 	showError();
       }
@@ -243,11 +246,12 @@ function fieldCheck() {
       }
       pagesError.className = "error active"
     }
+    const validity = isValid();
+    return validity;
   };
   checkTitle();
   checkAuthor();
   checkPages();
-
 };
 
 openDialog();
