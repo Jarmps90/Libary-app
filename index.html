@@ -15,13 +15,22 @@
      <div class="books"></div>
      <dialog>
         <button class="closeBtn | topCloseBtn">&times;</button>
-        <form action="#" id="bookform" onsubmit="bookSubmit(event)" >
-            <label for="book_title">Book title:</label>
-            <input type="text" name="title" id="book_title" required>
-            <label for="book_author">Book author:</label>
-            <input type="text" name="author" id="book_author" required>
-            <label for="book_pages">Book pages:</label>
-            <input type="number" name="pages" id="book_pages" min="1"required>
+        <form action="#" id="bookform" onsubmit="bookSubmit(event)" novalidate >
+            <div id="book-title-el">
+                <label for="book_title">Book title:</label>
+                <input type="text" name="title" id="book_title" required>
+                <span class="error" aria-live="polite"></span>
+            </div>
+            <div id="book-author-el">
+                <label for="book_author">Book author:</label>
+                <input type="text" name="author" id="book_author" required>
+                <span class="error" aria-live="polite"></span>
+            </div>
+            <div id="book-pages-el">
+                <label for="book_pages">Book pages:</label>
+                <input type="number" name="pages" id="book_pages" min="1"required>
+                <span class="error" aria-live="polite"></span>
+            </div>
             <label for="book_read">Book read:</label>
             <select name="read" id="book_read" form="bookform">
                 <option value="Read">Read</option>
