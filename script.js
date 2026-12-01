@@ -98,7 +98,6 @@ function openDialog() {
   const addBtn = document.querySelector('#addButton');
     showBtn.addEventListener('click', () => {
       dialog.showModal();
-      fieldCheck();
     });
   
 };
@@ -146,107 +145,6 @@ Book.prototype.toggleRead = function() {
   }
 }
 
-function fieldCheck() {
-  const form = document.querySelector("form");
-
-  const checkTitle = () => {
-    const titleError = document.querySelector("#book_title + span.error");
-    const title = document.getElementById("book_title");
-
-    title.addEventListener("input", () => {
-      if(title.validity.valid) {
-	titleError.textContent = "";
-	titleError.className = "error"
-      } else {
-	showError();
-      }
-    });
-
-    form.addEventListener("submit", (event) => {
-      if(!title.validity.valid) {
-	showError();
-	event.preventDefault();
-      }
-    });
-
-    function showError() {
-      if(title.validity.valueMissing) {
-	titleError.textContent = "Please enter book title";
-      }
-      titleError.className = "error active";
-    };
-  };
-
-  const checkAuthor = () => {
-    const author = document.getElementById("book_author");
-    const authorError = document.querySelector("#book_author + span.error");
-    
-    author.addEventListener("input", () => {
-      if(author.validity.valid) {
-	authorError.textContent = "";
-	authorError.className = "error"
-      } else {
-	showError();
-      }
-    })
-
-    form.addEventListener("submit", (event) => {
-      if(!author.validity.valid) {
-	showError();
-	event.preventDefault();
-      }
-    })
-
-    function showError() {
-      if(author.validity.valueMissing) {
-	authorError.textContent = "Please enter book author";
-      }
-      authorError.className = "error active";
-    }
-
-  };
-
-  const checkPages = () => {
-    const pages = document.getElementById("book_pages");
-    const pagesError = document.querySelector("#book_pages + span.error")
-    const isValid = () => {
-      const validity = pages.validity.valid;
-      return validity;
-    };
-
-    pages.addEventListener("input", () => {
-      if(pages.validity.valid) {
-	pagesError.textContent = "";
-	pagesError.className = "error"
-      } else {
-	showError();
-      }
-    });
-
-    form.addEventListener("submit", (event) => {
-      if(!pages.validity.valid) {
-	showError();
-	event.preventDefault();
-      }
-    });
-
-    function showError()  {
-      if(pages.validity.valueMissing) {
-	pagesError.textContent = "Please enter book pages"
-
-      } else if(pages.validity.tooShort) {
-	pagesError.textContent = "Pages must be more than 1"
-      }
-      pagesError.className = "error active"
-    }
-
-    const validity = isValid();
-    return validity;
-  };
-  checkTitle();
-  checkAuthor();
-  checkPages();
-};
 
 openDialog();
 closeDialog();
