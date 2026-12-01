@@ -105,12 +105,8 @@ function openDialog() {
 
 function bookSubmit(event) {
   event.preventDefault();
-  const validity = validationFunction(); 
-  if(validity === true) {
   addBookToLibrary();
-  } else {
   dialog.close();
-  }
 }
 
 function closeDialog() {
@@ -219,14 +215,11 @@ function fieldCheck() {
     };
 
     pages.addEventListener("input", () => {
-	const validity = isValid();
       if(pages.validity.valid) {
 	pagesError.textContent = "";
 	pagesError.className = "error"
-	console.log(validity);
       } else {
 	showError();
-	console.log(validity);
       }
     });
 
@@ -235,7 +228,7 @@ function fieldCheck() {
 	showError();
 	event.preventDefault();
       }
-    })
+    });
 
     function showError()  {
       if(pages.validity.valueMissing) {
@@ -246,6 +239,7 @@ function fieldCheck() {
       }
       pagesError.className = "error active"
     }
+
     const validity = isValid();
     return validity;
   };
