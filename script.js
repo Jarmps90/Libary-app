@@ -97,6 +97,7 @@ function openDialog() {
   const showBtn = document.querySelector('.addBook');
   const addBtn = document.querySelector('#addButton');
     showBtn.addEventListener('click', () => {
+      titleValidation();
       dialog.showModal();
     });
   
@@ -106,7 +107,15 @@ function bookSubmit(event) {
   event.preventDefault();
   addBookToLibrary();
   dialog.close();
-}
+};
+
+function titleValidation() {
+  const form = document.getElementById("bookform");
+  const title = document.getElementById("book_title");
+  const titleError = document.querySelector("#book_title + span.error")
+
+
+};
 
 function closeDialog() {
   const closeBtn = document.querySelectorAll('.closeBtn');
