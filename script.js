@@ -106,15 +106,53 @@ function openDialog() {
 function bookSubmit(event) {
   event.preventDefault();
   addBookToLibrary();
-  dialog.close();
 };
 
 function titleValidation() {
   const form = document.getElementById("bookform");
   const title = document.getElementById("book_title");
   const titleError = document.querySelector("#book_title + span.error")
+  let isValid = false;
 
+  const setValidity = () => {
+    isValid = !isValid;
+    return isValid;
+  };
 
+  const checkInput = () => {
+    if(title.validity.valid) {
+      titleError.textContent = "";
+      titleError.classList = "error";
+    } else {
+      showError();
+    }
+  };
+
+  const handleSubmit = (event) => {
+    if(!title.validity.valid) {
+      showError();
+      event.preventDefault()
+  } else {
+    titleError.textContent = "";
+    titleError.classList = "error";
+    setValidity();
+  }
+    console.log(isValid);
+};
+ 
+
+  const showError = () => {
+    if(title.validity.valueMissing) {
+      titleError.textContent = "Please enter title";
+      titleError.classList = "error active";
+    }
+  };
+  
+
+  console.log(isValid);
+  title.addEventListener("input", checkInput);
+  form.addEventListener("submit", handleSubmit);
+  console.log(isValid);
 };
 
 function closeDialog() {
