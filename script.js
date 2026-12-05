@@ -103,10 +103,16 @@ function openDialog() {
   });
 }
 
-function bookSubmit(event) {
-    event.preventDefault();
+function bookSubmit() {
+  const title = document.getElementById("book_title");
+  const author = document.getElementById("book_author");
+  const pages = document.getElementById("book_pages");
+
+  if(title.value && author.value && pages.value) {
+    console.log(bookLibrary);
     addBookToLibrary();
     dialog.close();
+  }  
 }
 
    
@@ -152,7 +158,36 @@ function titleValidaiton() {
   const form = document.getElementById("bookform");
   const title = document.getElementById("book_title");
   const titeError = document.querySelector("#book_title + span.error");
+  const author = document.getElementById("book_author");
+  const authorError = document.querySelector("#book_author + span.error");
+  const pages = document.getElementById("book_pages");
+  const pagesError = document.querySelector("#book_pages + span.error");
+  const allErrors = document.querySelectorAll(".error");
 
+   const handeTitleSubmit = (event) => {
+    if(title.validity.valueMissing) {
+      titeError.textContent = "Please enter title";
+      titeError.classList = "error active";
+      event.preventDefault();
+    } if(author.validity.valueMissing) {
+	authorError.textContent = "Please enter author";
+	authorError.classList = "error active";
+	event.preventDefault();
+    } if(pages.validity.valueMissing) {
+	pagesError.textContent = "Please enter number of pages";
+	pagesError.classList = "error active";
+    } else {
+      allErrors.forEach((el) => {
+	el.textContent = "";
+	el.classList = "error";
+      });
+      event.preventDefault();
+    }
+  };
+
+  form.addEventListener("submit", (event) => {
+    handeTitleSubmit(event);
+  });
 
 
 };
