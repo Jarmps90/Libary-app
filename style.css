@@ -25,6 +25,11 @@ form{
 form > button{
     margin-top: 10px;
 }
+
+form > div {
+  display: grid;
+}
+  
 label{
     margin-top: 10px;
 }
@@ -95,4 +100,11 @@ button{
 
 hr{
     border-bottom: 1px solid rgb(253, 0, 0);
+}
+
+
+
+.active {
+  background-color: red;
+  color: white;
 }
