@@ -103,16 +103,18 @@ function openDialog() {
   });
 }
 
-function bookSubmit() {
+function bookSubmit(event) {
   const title = document.getElementById("book_title");
   const author = document.getElementById("book_author");
   const pages = document.getElementById("book_pages");
 
+
   if(title.value && author.value && pages.value) {
-    console.log(bookLibrary);
     addBookToLibrary();
     dialog.close();
-  }  
+  } else {
+    event.preventDefault()
+  }
 }
 
    
