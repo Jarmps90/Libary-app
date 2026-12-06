@@ -31,11 +31,13 @@
                 <input type="number" name="pages" id="book_pages" min="1"required>
                 <span class="error" aria-live="polite"></span>
             </div>
+	    <div id="book-read">
             <label for="book_read">Book read:</label>
             <select name="read" id="book_read" form="bookform">
                 <option value="Read">Read</option>
                 <option value="Not Read">Not read</option>
             </select>
+	    </div>
             <button type="submit" class="addBtn" id="addButton">Add</button>
             <button type="button" class="closeBtn | bottomCloseBtn">Cancel</button>
         </form>
